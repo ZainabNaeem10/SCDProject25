@@ -16,6 +16,7 @@ function menu() {
 4. Delete Record
 5. Exit
 6. Search Records
+7. Sort Records
 =====================
   `);
 
@@ -79,6 +80,22 @@ function menu() {
         });
         break;
         
+      case '7':
+       rl.question('Sort by Name or Value? (name/value): ', field => {
+       rl.question('Order? Ascending or Descending (asc/desc): ', order => {
+       const multiplier = order.toLowerCase() === 'asc' ? 1 : -1;
+       const sorted = [...db.listRecords()].sort((a,b) => {
+        if(field.toLowerCase() === 'name') return a.name.localeCompare(b.name) * multiplier;
+        if(field.toLowerCase() === 'value') return a.value.localeCompare(b.value) * multiplier;
+        return 0;
+      });
+
+        console.log('Sorted Records:');
+        sorted.forEach(r => console.log(`ID: ${r.id} | Name: ${r.name} | Value: ${r.value}`));
+        menu();
+       });
+     });
+     break;
 
       default:
         console.log('Invalid option.');
