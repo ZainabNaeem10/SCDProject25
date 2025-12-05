@@ -19,6 +19,7 @@ function menu() {
 6. Search Records
 7. Sort Records
 8. Export Data
+9. View Vault Statistics
 =====================
   `);
 
@@ -116,8 +117,50 @@ function menu() {
       menu();
       break;
 
+case '9': {
+  const records = db.listRecords();
+  if (!records || records.length === 0) {
+    console.log('No records to analyze.');
+    menu();
+    break;
+  }
 
-      default:
+  const safeTs = s => {
+    try {
+      return new Date(s).getTime();
+    } catch {
+      return NaN;
+    }
+  };
+
+  const createdTimestamps = records
+    .map(r => safeTs(r.created))
+    .filter(ts => !Number.isNaN(ts));
+
+  const modifiedTimestamps = records
+    .map(r => safeTs(r.modified))
+    .filter(ts => !Number.isNaN(ts));
+
+  const total = records.length;
+  const lastModified = modifiedTimestamps.length ? new Date(Math.max(...modifiedTimestamps)) : null;
+  const earliest = createdTimestamps.length ? new Date(Math.min(...createdTimestamps)) : null;
+  const latest = createdTimestamps.length ? new Date(Math.max(...createdTimestamps)) : null;
+
+  const longestName = records.reduce((a, b) => (a.name && b.name && a.name.length > b.name.length ? a : b), { name: '' });
+
+  console.log('Vault Statistics:\n--------------------------');
+  console.log(`Total Records: ${total}`);
+  console.log(`Last Modified: ${lastModified ? lastModified.toLocaleString() : 'N/A'}`);
+  console.log(`Longest Name: ${longestName.name} (${longestName.name.length} characters)`);
+  console.log(`Earliest Record: ${earliest ? earliest.toLocaleDateString() : 'N/A'}`);
+  console.log(`Latest Record: ${latest ? latest.toLocaleDateString() : 'N/A'}`);
+
+  menu();
+  break;
+}
+
+
+     default:
         console.log('Invalid option.');
         menu();
     }
