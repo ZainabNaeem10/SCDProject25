@@ -1,0 +1,9 @@
+Vault Export - 12/5/2025, 2:27:41 PM
+File: export.txt
+Total Records: 5
+
+1. ID: 1764943124946 | Name: Ali Raza | Value: 123
+2. ID: 1764943141750 | Name: Alina Khan | Value: 128
+3. ID: 1764943837783 | Name: Adil | Value: 104
+4. ID: 1764943845605 | Name: Bilal | Value: 110
+5. ID: 1764943851380 | Name: Zain | Value: 108

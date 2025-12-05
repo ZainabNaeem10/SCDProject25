@@ -1,7 +1,8 @@
 const readline = require('readline');
 const db = require('./db');
-require('./events/logger'); // Initialize event logger
 
+require('./events/logger'); // Initialize event logger
+const fs = require('fs');
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout
@@ -17,6 +18,7 @@ function menu() {
 5. Exit
 6. Search Records
 7. Sort Records
+8. Export Data
 =====================
   `);
 
@@ -96,6 +98,24 @@ function menu() {
        });
      });
      break;
+
+
+     case '8':
+      const allRecords = db.listRecords();
+      const now = new Date();
+      const fileName = 'export.txt';
+
+      let content = `Vault Export - ${now.toLocaleString()}\nFile: ${fileName}\nTotal Records: ${allRecords.length}\n\n`;
+
+      allRecords.forEach((r, i) => {
+      content += `${i+1}. ID: ${r.id} | Name: ${r.name} | Value: ${r.value}\n`;
+     });
+
+      fs.writeFileSync(fileName, content);
+      console.log(`✅ Data exported successfully to ${fileName}.`);
+      menu();
+      break;
+
 
       default:
         console.log('Invalid option.');
